@@ -268,6 +268,15 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+/* v1.0 */
+.annbar{position:fixed;z-index:35;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:488px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px}
+.annbar[hidden]{display:none}
+#ask{z-index:50}#block{z-index:60;align-items:center;background:var(--bg)}
+#ask .sheet{max-height:100%;overflow:auto}
+.row.two{grid-template-columns:1fr auto}.stack{display:grid;gap:4px}
+.pid{word-break:break-all;user-select:text;-webkit-user-select:text}
+input[type="number"],#staff-tools select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.statline[hidden],.card[hidden],.sec-head[hidden],.note[hidden],.list[hidden]{display:none!important}
 </style>
 
 <div id="app">
@@ -331,7 +340,7 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
         <div class="tapinfo"><span id="tap-val">₹1 per tap</span><span id="cup-count">Glass 0 of 10</span></div>
       </div>
 
-      <div class="statline">
+      <div class="statline" hidden>
         <div class="stat" id="st-morale-box"><span>Team morale</span><b id="st-morale">75%</b><i><u id="st-morale-bar"></u></i></div>
         <div class="stat" id="st-rep-box"><span>Reputation</span><b id="st-rep">50%</b><i><u id="st-rep-bar"></u></i></div>
       </div>
@@ -387,7 +396,7 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
     <section id="tab-shop" class="panel" role="tabpanel" aria-labelledby="tabbtn-shop" hidden>
       <div class="vseg" id="shop-views" role="group" aria-label="Kitchen view">
         <button type="button" data-view="menu" aria-pressed="true">Menu and stalls</button>
-        <button type="button" data-view="team" aria-pressed="false">Team</button>
+        <button type="button" data-view="team" aria-pressed="false">Staff</button>
       </div>
       <div id="shop-menu" class="panel">
       <div class="sec-head"><h2>Recipes</h2><small id="up-count"></small></div>
@@ -405,7 +414,7 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
       <ul id="bld-list" class="list"></ul>
       </div>
       <div id="shop-team" class="panel" hidden>
-        <div class="card">
+        <div class="card" hidden>
           <h2>Team morale</h2>
           <div class="big-line"><b id="tm-morale">75%</b><span id="tm-mood">Steady</span></div>
           <div class="stagebar"><i id="tm-fill"></i></div>
@@ -427,11 +436,11 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
           <p class="note">Rush Hour and campaigns tire your crew. Missed customers and cancelled orders hurt morale too.</p>
         </div>
         <div class="sec-head"><h2>Staff roles</h2><small id="ro-count"></small></div>
-        <p class="note">Hire people for specific jobs. Each draws wages as a share of your income, and their effect scales with morale.</p>
+        <p class="note">Hire people for specific jobs. Each one gives a bonus.</p>
         <ul id="ro-list" class="list"></ul>
-        <div class="sec-head"><h2>Managers</h2><small id="mg-count"></small></div>
-        <p class="note">One manager per crew. Strict gets more out of people but wears them down. Friendly keeps spirits up. Frugal trims wages. Replacing a manager costs half the hiring fee.</p>
-        <ul id="mg-list" class="list"></ul>
+        <div class="sec-head" hidden><h2>Managers</h2><small id="mg-count"></small></div>
+        <p class="note" hidden>One manager per crew. Strict gets more out of people but wears them down. Friendly keeps spirits up. Frugal trims wages. Replacing a manager costs half the hiring fee.</p>
+        <ul id="mg-list" class="list" hidden></ul>
         <div class="sec-head"><h2>Training</h2><small id="tr-count"></small></div>
         <ul id="tr-list" class="list"></ul>
       </div>
@@ -514,6 +523,17 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
     <!-- EMPIRE -->
     <section id="tab-empire" class="panel" role="tabpanel" aria-labelledby="tabbtn-empire" hidden>
       <div class="card">
+        <h2>Your profile</h2>
+        <p class="note" id="profile-stats"></p>
+        <p class="note pid" id="profile-code"></p>
+        <div class="field"><label for="redeem-input">Redeem code</label><input type="text" id="redeem-input" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <button class="btn" id="redeem-btn" type="button">Redeem</button>
+        <h3 class="sub-h">Gem shop</h3>
+        <button class="btn ghost" id="gem-cash" type="button">15 minutes of income · 20 gems</button>
+        <button class="btn ghost" id="gem-rush" type="button">Refill Rush Hour · 8 gems</button>
+        <button class="btn ghost" id="gem-rp" type="button">10 research points · 30 gems</button>
+      </div>
+      <div class="card">
         <h2>Open a franchise</h2>
         <p class="note">Hand the stall to a cousin and keep the recipe. You start small again, but every Franchise Point adds 5% to all earnings for good.</p>
         <div class="big-line"><b id="f-gain">0</b><span>Franchise Points ready</span></div>
@@ -535,7 +555,7 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
       </div>
       <div class="card">
         <h3>What resets</h3>
-        <p class="note">Cash, staff, stalls, recipes, your snack menu, Expansion upgrades, factories, branches, hired staff, training and managers go back to the start. Awards, Research, Franchise Points, quests, your daily streak, your pay policy, reputation and stall name stay.</p>
+        <p class="note">Cash, staff, stalls, recipes, your snack menu, Expansion upgrades, factories, branches, hired staff and training go back to the start. Awards, Research, Franchise Points, quests, your daily streak and stall name stay.</p>
       </div>
       <div class="sec-head"><h2>Awards</h2><small id="aw-count"></small></div>
       <ul id="aw-list" class="list"></ul>
@@ -551,7 +571,7 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
           <li>Tap the kettle to earn rupees. Every tenth glass pays five times.</li>
           <li>Hire staff in the Kitchen tab. They keep earning while you are away, at reduced speed that improves with franchise milestones.</li>
           <li>Learn recipes to boost your taps and your income.</li>
-          <li>Your crew draws wages and has morale. In Kitchen, open Team to set pay, hire staff for specific jobs, hire managers, train stalls and handle staff events.</li>
+          <li>In Kitchen, open Staff to hire helpers and train your stalls.</li>
           <li>The Expand tab unlocks new mechanics: factories, branches, new customers, Night Shift and tea research. Some need a stage or another upgrade first.</li>
           <li>Serve customers and deliver online orders on the Stall tab. Snacks on your menu make customers pay triple.</li>
           <li>Finish daily and weekly quests in the Quests tab, then claim the cash.</li>
@@ -572,8 +592,9 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
         <button class="btn danger" id="reset" type="button">Erase save and start over</button>
       </div>
       <div class="card" id="admin-card" hidden>
-        <h2>Admin</h2>
-        <p class="note">Open the Ranks tab to remove players from the leaderboard. Tap Remove, then tap again to confirm. Admin does not change your own score.</p>
+        <h2>Staff tools</h2>
+        <p class="note">You can also remove players from the Ranks tab.</p>
+        <div id="gift-form" class="panel">
         <h3 class="sub-h">Send a gift</h3>
         <p class="note">Players get it when their game next checks, but only if they have joined the leaderboard.</p>
         <div class="field"><label for="gf-to">To</label><select id="gf-to"><option value="all">Everyone who joined the leaderboard</option></select></div>
@@ -583,13 +604,13 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
         <div class="field"><label for="gf-msg">Message</label><input type="text" id="gf-msg" maxlength="80" autocomplete="off" placeholder="Happy Diwali!"></div>
         <button class="btn" id="gf-send" type="button">Send gift</button>
         <p class="note" id="gf-status"></p>
-        <button class="btn ghost" id="admin-exit" type="button">Exit admin mode</button>
+        </div>
+        <div id="staff-tools" class="panel"></div>
       </div>
       <div class="card" id="owner-card" hidden>
         <h2>Owner powers</h2>
         <p class="note" id="owner-note"></p>
         <div class="owner-grid" id="owner-grid"></div>
-        <button class="btn ghost" id="owner-exit" type="button">Exit owner mode</button>
       </div>
     </section>
   </main>
@@ -615,6 +636,10 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
     </button>
   </nav>
 </div>
+
+<div class="annbar" id="ann" role="status" hidden><span id="ann-text"></span><button class="btn small" id="ann-ok" type="button">OK</button></div>
+<div class="overlay" id="ask" role="dialog" aria-modal="true" hidden><div class="sheet"></div></div>
+<div class="overlay" id="block" role="alertdialog" aria-modal="true" hidden><div class="sheet"><h2 id="block-title"></h2><p class="note" id="block-text"></p><button class="btn" id="block-btn" type="button">Rejoin</button></div></div>
 
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
@@ -655,7 +680,9 @@ input[type="text"]:focus-visible{outline:3px solid var(--brand);outline-offset:1
 <script>
 'use strict';
 
-const VERSION='1.4';
+const VERSION='1.0';
+/* Paste your Firebase "Web API Key" between the quotes (see GUIDE.txt). */
+const FB_KEY='';
 // To switch the leaderboard on, paste your Firebase Realtime Database URL between the quotes.
 const LB_URL_SETTING='https://chai-empire-55501-default-rtdb.asia-southeast1.firebasedatabase.app';
 const LB_URL=String(window.CHAI_LB_URL||LB_URL_SETTING).trim().replace(/\/+$/,'');
@@ -852,7 +879,7 @@ function fresh(){
   return {v:1,name:DEFAULT_NAME,cash:0,runEarned:0,allEarned:0,taps:0,cup:0,
     owned:BUILDINGS.map(function(){return 0;}),up:{},menu:{},seen:{},fp:0,franchises:0,aw:{},rushUsed:0,rushUntil:0,rushReady:0,
     daily:'',streak:0,maxStreak:0,sound:true,last:Date.now(),
-    served:0,qDone:0,delivered:0,pid:'',lbOn:false,seenVer:'',q:{day:'',list:[],week:'',wlist:[]},tech:{},res:{},rp:0,fac:{n:0,up:{},stock:0},br:{},vis:{},corpNext:0,celebUntil:0,celebReady:0,morale:75,pay:1,train:BUILDINGS.map(function(){return 0;}),mgr:{},rep:50,breakReady:0,sickUntil:0,roles:{},owner:false,boost:false,admin:false,gifts:{}};
+    served:0,qDone:0,delivered:0,pid:'',lbOn:false,seenVer:'',q:{day:'',list:[],week:'',wlist:[]},tech:{},res:{},rp:0,fac:{n:0,up:{},stock:0},br:{},vis:{},corpNext:0,celebUntil:0,celebReady:0,morale:75,pay:1,train:BUILDINGS.map(function(){return 0;}),mgr:{},rep:50,breakReady:0,sickUntil:0,roles:{},owner:false,boost:false,admin:false,gifts:{},gems:0,bonusXp:0,applied:{},seenAnn:'',banned:false,publicName:''};
 }
 function cleanQuests(list){
   if(!Array.isArray(list)) return [];
@@ -901,6 +928,12 @@ function sanitize(o){
   if(typeof o.admin==='boolean') f.admin=o.admin;
   if(o.gifts&&typeof o.gifts==='object') Object.keys(o.gifts).slice(-60).forEach(function(k){if(/^[a-z0-9]{4,24}$/.test(k)) f.gifts[k]=1;});
   if(typeof o.boost==='boolean') f.boost=o.boost;
+  if(typeof o.gems==='number'&&isFinite(o.gems)&&o.gems>=0) f.gems=Math.floor(o.gems);
+  if(typeof o.bonusXp==='number'&&isFinite(o.bonusXp)) f.bonusXp=o.bonusXp;
+  if(o.applied&&typeof o.applied==='object') Object.keys(o.applied).slice(-100).forEach(function(k){f.applied[k]=1;});
+  if(typeof o.seenAnn==='string') f.seenAnn=o.seenAnn;
+  if(typeof o.publicName==='string') f.publicName=o.publicName.slice(0,24);
+  f.banned=o.banned===true;
   if(typeof o.seenVer==='string') f.seenVer=o.seenVer.slice(0,12);
   if(o.q&&typeof o.q==='object'){
     if(typeof o.q.day==='string') f.q.day=o.q.day.slice(0,10);
@@ -941,10 +974,11 @@ function cps(s,now,live){
     if(nightOn(now)) m*=fxMult(s,'night');
     m*=facBonus(s);
   }
-  return baseCps(s)*m;
+  if(live&&doubleOn(now)) m*=2;
+  return baseCps(s)*m*lvMult(s);
 }
 function tapValue(s,now){
-  return upTap(s)*fpMult(s)*fmMult(s)*awMult(s)*fxMult(s,'tap')*fxMult(s,'all')*DIFF.income*roleTap(s)*(rushOn(s,now)?2:1)*(happyOn(now)?2*fxMult(s,'happy'):1)+upPct(s)*cps(s,now,true);
+  return upTap(s)*fpMult(s)*fmMult(s)*awMult(s)*fxMult(s,'tap')*fxMult(s,'all')*DIFF.income*roleTap(s)*lvMult(s)*(doubleOn(now)?2:1)*(rushOn(s,now)?2:1)*(happyOn(now)?2*fxMult(s,'happy'):1)+upPct(s)*cps(s,now,true);
 }
 function stageIndex(s){let k=0;STAGES.forEach(function(st,i){if(s.runEarned>=st.at) k=i;});return k;}
 
@@ -1085,7 +1119,7 @@ function corpPay(s,now){return Math.floor(cps(s,now,true)*120*fxMult(s,'corp'));
 
 /* ---------- Difficulty, staff, morale and reputation ---------- */
 // DIFF trims income, raises costs and shortens customer patience. Tests can adjust it.
-const DIFF={income:0.9,cost:1.12,recipe:1.15,pat:0.8};
+const DIFF={income:1,cost:1,recipe:1,pat:1};
 // Wages are a share of each stall's output. Pay policy also sets where morale settles.
 const PAY=[
   {id:'low',name:'Low pay',rate:0.06,target:45,desc:'Wages are 6% of output, but morale sinks toward 45%.'},
@@ -1107,23 +1141,18 @@ function groupOf(i){for(let k=0;k<GROUPS.length;k++){if(GROUPS[k].idx.indexOf(i)
 function crewSize(s,g){let n=0;g.idx.forEach(function(i){n+=s.owned[i];});return n;}
 function mgrStyle(s,g){const id=s.mgr&&s.mgr[g.id];return id?(MGR_STYLES.find(function(x){return x.id===id;})||null):null;}
 // Morale scales output from 0.7 (rock bottom) to 1.1 (delighted). A manager halves the swing.
-function moraleMult(s,i){
-  let m=0.7+0.4*(s.morale/100);
-  if(mgrStyle(s,groupOf(i))) m=1+(m-1)*0.5;
-  return m;
-}
+function moraleMult(){return 1;}
 function moraleTarget(s){
   let t=payOf(s).target+roleMorale(s);
   GROUPS.forEach(function(g){const st=mgrStyle(s,g);if(st) t+=st.morale*0.5;});
   return Math.max(10,Math.min(100,t));
 }
-function stepMorale(s,dt){s.morale+=(moraleTarget(s)-s.morale)*(1-Math.exp(-dt/60));s.morale=Math.max(0,Math.min(100,s.morale));}
+function stepMorale(){}
 // Output and wages of one stall of this type. Big crews with no manager lose 15%.
 function bldUnit(s,i){
   const b=BUILDINGS[i],n=Math.max(1,s.owned[i]),g=groupOf(i),st=mgrStyle(s,g),lvl=(s.train&&s.train[i])||0;
   let u=b.cps*stallMult(n)*bldMult(s,i)*(1+0.3*lvl)*moraleMult(s,i)*roleOut(s);
-  if(st) u*=st.out;else if(crewSize(s,g)>30) u*=0.85;
-  const wf=Math.min(0.9,payOf(s).rate*(1+0.2*lvl)*(st?st.wage:1)*wageCut(s));
+  const wf=0;
   return {gross:u,net:u*(1-wf)};
 }
 function staffInfo(s){
@@ -1136,9 +1165,8 @@ function trainReq(s,i){return 5*(((s.train&&s.train[i])||0)+1);}
 function canTrain(s,i){return ((s.train&&s.train[i])||0)<5&&s.owned[i]>=trainReq(s,i);}
 function breakCost(s){return Math.max(500,Math.ceil(cps(s,0,false)*90));}
 // Reputation: 0 to 100, starts at 50. Changes how much customers pay and how often they come.
-function repPay(s){return 0.85+0.3*s.rep/100;}
-function repArrive(s){return 0.6+0.8*s.rep/100;}
-
+function repPay(){return 1;}
+function repArrive(){return 1;}
 /* ---------- Staff roles: individual hires with their own jobs and wages ---------- */
 // Wages are a share of total income. Role effects scale with morale (0.7 at rock bottom, 1.1 when delighted).
 const ROLES=[
@@ -1147,16 +1175,13 @@ const ROLES=[
   {id:'cashier',name:'Cashier',desc:'Quick with change. Customers pay 4% more per cashier.',st:1,base:80000,max:10,wage:0.003,now:function(s){return '+'+Math.round((rolePay(s)-1)*100)+'% customer pay';}},
   {id:'waiter',name:'Waiter',desc:'Keeps people happy while they wait. Patience +6% each.',st:2,base:1000000,max:10,wage:0.003,now:function(s){return '+'+Math.round((rolePat(s)-1)*100)+'% patience';}},
   {id:'rider',name:'Delivery Rider',desc:'Online orders pay 6% more and last 4% longer per rider.',st:2,base:2000000,max:10,wage:0.003,now:function(s){return '+'+Math.round((roleOrder(s)-1)*100)+'% order pay';}},
-  {id:'cleaner',name:'Cleaner',desc:'A tidy stall is a happy stall. Morale settles 3 points higher each.',st:2,base:3000000,max:5,wage:0.002,now:function(s){return '+'+roleMorale(s)+' morale';}},
-  {id:'accountant',name:'Accountant',desc:'Trims every wage bill by 5% each, up to 40%.',st:3,base:150000000,max:5,wage:0.01,now:function(s){return '−'+Math.round((1-wageCut(s))*100)+'% wages';}},
-  {id:'guard',name:'Security Guard',desc:'Bad staff events are 12% less likely and reputation losses 12% smaller, each.',st:3,base:200000000,max:5,wage:0.005,now:function(s){return Math.round((1-roleGuard(s))*100)+'% less trouble';}},
   {id:'trainer',name:'Trainer',desc:'Training costs 6% less per trainer, up to 30% off.',st:3,base:300000000,max:5,wage:0.005,now:function(s){return '−'+Math.round((1-roleTrain(s))*100)+'% training cost';}}
 ];
 function roleN(s,id){return (s.roles&&s.roles[id])||0;}
-function roleEff(s){return 0.7+0.4*s.morale/100;}
+function roleEff(){return 1;}
 function roleCost(s,r){return Math.ceil(r.base*Math.pow(1.4,roleN(s,r.id))*DIFF.cost);}
 function wageCut(s){return Math.max(0.6,1-0.05*roleN(s,'accountant'));}
-function roleWages(s){let w=0;ROLES.forEach(function(r){w+=roleN(s,r.id)*r.wage;});return Math.min(0.5,w*wageCut(s));}
+function roleWages(){return 0;}
 function roleTap(s){return 1+0.1*roleN(s,'brewer')*roleEff(s);}
 function roleOut(s){return 1+0.015*roleN(s,'helper')*roleEff(s);}
 function rolePay(s){return 1+0.04*roleN(s,'cashier')*roleEff(s);}
@@ -1188,7 +1213,6 @@ const OWNER_POWERS=[
     ROLES.forEach(function(r){S.roles[r.id]=r.max;});S.train=S.train.map(function(){return 5;});
     GROUPS.forEach(function(g){S.mgr[g.id]=S.mgr[g.id]||'kind';});
   }},
-  {id:'mood',label:function(){return 'Full morale and reputation';},run:function(){S.morale=100;S.rep=100;S.sickUntil=0;}},
   {id:'cool',label:function(){return 'Reset all cooldowns';},run:function(){S.rushReady=0;S.celebReady=0;S.breakReady=0;}}
 ];
 
@@ -1249,7 +1273,7 @@ const ICONS={
 function iconSvg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>';}
 function setIcon(node,name){if(node._ic!==name){node._ic=name;node.classList.add('ic');node.innerHTML=iconSvg(name);}}
 
-const KEY='chai-empire-v1';
+const KEY='chai-empire-s1';
 const TABS=['stall','shop','expand','quests','ranks','empire'];
 const E={
   main:$('#main'),app:$('#app'),cash:$('#cash'),cps:$('#cps'),stage:$('#stage'),stageFill:$('#stage-fill'),stageNote:$('#stage-note'),
@@ -1358,7 +1382,7 @@ function updateQuests(now){
 function claimQuest(q){
   if(q.claimed||q.p<q.target) return;
   const r=qReward(q);
-  q.claimed=true;S.qDone++;earn(r);sAward();
+  q.claimed=true;S.gems+=3;S.qDone++;earn(r);sAward();
   toast('Quest done: +₹'+fmt(r));
   updateQuests(Date.now());updateDots();
 }
@@ -1440,7 +1464,7 @@ function openFranchise(){
   if(gain<1) return;
   const keep={name:S.name,fp:S.fp+gain,franchises:S.franchises+1,allEarned:S.allEarned,taps:S.taps,aw:S.aw,
     rushUsed:S.rushUsed,daily:S.daily,streak:S.streak,maxStreak:S.maxStreak,sound:S.sound,
-    served:S.served,seen:S.seen,rp:S.rp,res:S.res,vis:S.vis,pay:S.pay,rep:S.rep,qDone:S.qDone,delivered:S.delivered,pid:S.pid,lbOn:S.lbOn,seenVer:S.seenVer,q:S.q,owner:S.owner,boost:S.boost,admin:S.admin,gifts:S.gifts};
+    served:S.served,seen:S.seen,gems:S.gems,bonusXp:S.bonusXp,applied:S.applied,seenAnn:S.seenAnn,banned:S.banned,publicName:S.publicName,delivered:S.delivered,rp:S.rp,res:S.res,vis:S.vis,pay:S.pay,rep:S.rep,qDone:S.qDone,delivered:S.delivered,pid:S.pid,lbOn:S.lbOn,seenVer:S.seenVer,q:S.q,owner:S.owner,boost:S.boost,admin:S.admin,gifts:S.gifts};
   S=Object.assign(fresh(),keep);
   S.cash=startCash(S);
   rebuildAll();save();sAward();
@@ -1449,7 +1473,7 @@ function openFranchise(){
 function checkAwards(){
   AWARDS.forEach(function(a){
     if(!S.aw[a.id]&&a.test(S)){
-      S.aw[a.id]=Date.now();toast((a.lt?'Long-term goal: ':'Award: ')+a.name+' (+'+Math.round((a.bonus||0.02)*100)+'% income)');sAward();
+      S.aw[a.id]=Date.now();S.gems+=2;toast((a.lt?'Long-term goal: ':'Award: ')+a.name+' (+'+Math.round((a.bonus||0.02)*100)+'% income)');sAward();
       if(activeTab==='empire') renderAwards();
     }
   });
@@ -1564,10 +1588,10 @@ function newPid(){
   catch(e){return (Math.random().toString(36)+Math.random().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,20).padEnd(10,'x');}
 }
 function lbSubmit(){
-  if(!LB_URL||!S.lbOn||!S.pid||S.boost) return Promise.resolve(false);
-  const body=JSON.stringify({name:S.name,score:Math.min(Math.floor(S.allEarned),1e18),franchises:S.franchises,ts:Date.now()});
+  if(!LB_URL||!S.lbOn||!S.pid||S.boost||NET.banned) return Promise.resolve(false);
+  const body=JSON.stringify({name:NET.muted&&S.publicName?S.publicName:S.name,score:Math.min(Math.floor(S.allEarned),1e18),franchises:S.franchises,ts:Date.now()});
   lbLast=Date.now();lbLastScore=S.allEarned;lbLastName=S.name;
-  return fetch(LB_URL+'/scores/'+S.pid+'.json',{method:'PUT',body:body,keepalive:true})
+  return dbFetch('scores/'+S.pid,{method:'PUT',body:body,keepalive:true})
     .then(function(r){return r.ok;}).catch(function(){return false;});
 }
 function lbAuto(now){
@@ -1577,7 +1601,7 @@ function lbAuto(now){
 function lbLoad(){
   if(!LB_URL||lbBusy) return;
   lbBusy=true;lbErr='';renderRanks();
-  fetch(LB_URL+'/scores.json?orderBy=%22score%22&limitToLast=50')
+  dbFetch('scores',{},'orderBy=%22score%22&limitToLast=50')
     .then(function(r){if(!r.ok) throw new Error('bad status');return r.json();})
     .then(function(data){
       data=(data&&typeof data==='object')?data:{};
@@ -1608,6 +1632,10 @@ function renderRanks(){
       kill.addEventListener('click',function(){adminRemove(r,kill);});
       li.append(kill);
     }
+    if(NET.on&&!me&&!S.admin){
+      const rb=el('button','btn ghost small','Report');rb.type='button';
+      rb.addEventListener('click',function(){reportPlayer(r);});li.append(rb);
+    }
     list.append(li);
   });
   if(!seen&&joined){
@@ -1627,13 +1655,14 @@ function adminRemove(r,btn){
     setText(btn,'Sure?');return;
   }
   clearTimeout(adminT);adminFor='';
-  if(LB_URL) fetch(LB_URL+'/scores/'+r.pid+'.json',{method:'DELETE'}).catch(function(){});
+  if(LB_URL) dbFetch('scores/'+r.pid,{method:'DELETE'}).catch(function(){});
   lbRows=lbRows.filter(function(x){return x.pid!==r.pid;});
   renderRanks();toast('Removed '+r.name+' from the ranks');
 }
 function updateAdmin(){
   const c=$('#admin-card');if(!c) return;
-  c.hidden=!S.admin;renderRanks();
+  c.hidden=!S.admin;
+  $('#gift-form').hidden=NET.role!=='owner';buildStaff();renderRanks();
 }
 function adminUnlock(){
   if(S.admin) return;
@@ -1643,7 +1672,7 @@ function adminUnlock(){
 
 /* ---------- Gifts: delivery ---------- */
 let giftQ=[],giftAt=0,giftBusy=false,giftCur=null;
-function giftGet(path){return fetch(LB_URL+'/gifts/'+path+'.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+function giftGet(path){return dbFetch('gifts/'+path,{}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 function giftCheck(){
   if(!LB_URL||!S.lbOn||!S.pid||giftBusy) return;
   giftBusy=true;giftAt=Date.now();
@@ -1674,7 +1703,7 @@ function showGift(){
 function claimGift(){
   const g=giftCur;if(!g) return;
   const c=giftApply(S,g,Date.now());
-  if(g.scope==='p'&&LB_URL&&S.pid) fetch(LB_URL+'/gifts/'+S.pid+'/'+g.id+'.json',{method:'DELETE'}).catch(function(){});
+  if(g.scope==='p'&&LB_URL&&S.pid) dbFetch('gifts/'+S.pid+'/'+g.id,{method:'DELETE'}).catch(function(){});
   giftCur=null;$('#gift').hidden=true;save();sBuy();
   toast('Gift claimed'+(c?': +₹'+fmt(c):''));
   render(Date.now());updateTeam();updateExpand();
@@ -1697,7 +1726,7 @@ function sendGift(){
   const id='g'+Date.now().toString(36)+Math.random().toString(36).replace(/[^a-z0-9]/g,'').slice(0,4);
   const body=JSON.stringify({mins:mins,rp:rp,fp:fp,msg:String($('#gf-msg').value||'').slice(0,80),ts:Date.now()});
   btn.disabled=true;setText(st,'Sending…');
-  fetch(LB_URL+'/gifts/'+to+'/'+id+'.json',{method:'PUT',body:body})
+  dbFetch('gifts/'+to+'/'+id,{method:'PUT',body:body})
     .then(function(r){if(!r.ok) throw new Error('bad');setText(st,'Sent to '+who+'. They get it next time their game checks, within a minute or two.');$('#gf-msg').value='';})
     .catch(function(){setText(st,'Could not send. Check your connection.');})
     .then(function(){btn.disabled=false;});
@@ -1791,8 +1820,8 @@ function renderMilestones(){
 /* team: morale, wages, managers, training, staff events */
 let shopView='menu',evt=null,nextEvt=0,dispCash=0;
 const MGROWS=[],TRROWS=[],ROROWS=[];
-function addMorale(x){S.morale=Math.max(0,Math.min(100,S.morale+x));}
-function addRep(x){if(x<0) x*=roleGuard(S);S.rep=Math.max(0,Math.min(100,S.rep+x));}
+function addMorale(){}
+function addRep(){}
 function moodWord(m){return m>=90?'Delighted':m>=70?'Steady':m>=50?'Tired':m>=30?'Unhappy':'Close to quitting';}
 function animCash(){
   if(S){
@@ -1846,7 +1875,7 @@ function hireRole(id){
 function fireRole(id){
   if(roleN(S,id)<1) return;
   S.roles[id]--;if(!S.roles[id]) delete S.roles[id];
-  addMorale(-2);toast('Let one go. The crew is uneasy');updateTeam();
+  addMorale(-2);toast('Staff member let go');updateTeam();
 }
 function hireManager(gid,sid){
   const g=GROUPS.find(function(x){return x.id===gid;}),st=MGR_STYLES.find(function(x){return x.id===sid;});
@@ -1894,7 +1923,7 @@ function updateTeam(){
     nroles+=n;
     x.li.classList.toggle('locked',!open);x.li.classList.toggle('done',full);
     setText(x.badge,String(n));
-    setText(x.meta,!open?'Needs: reach '+STAGES[r.st].name:n+' of '+r.max+' · now '+r.now(S)+' · wages '+(n*r.wage*wageCut(S)*100).toFixed(1)+'% of income');
+    setText(x.meta,!open?'Needs: reach '+STAGES[r.st].name:n+' of '+r.max+' · now '+r.now(S));
     setText(x.price,full?'Full':'₹'+fmt(c));setText(x.sub,full?'Team full':'Hire');
     x.hire.disabled=!open||full||S.cash<c;
     x.fire.hidden=n<1;
@@ -1922,7 +1951,7 @@ function updateTeam(){
     r.li.classList.toggle('done',lvl>=5);
     setText(r.badge,'L'+lvl);
     setText(r.t,b.name);
-    setText(r.d,lvl>=5?'Fully trained: output +150%, wages +100%.':'Next level: output +30%, wages +20%. Now at output +'+(lvl*30)+'%.');
+    setText(r.d,lvl>=5?'Fully trained: output +150%.':'Next level: output +30%. Now at output +'+(lvl*30)+'%.');
     const need=trainReq(S,i);
     r.req.hidden=lvl>=5||S.owned[i]>=need;setText(r.req,'Needs '+need+' owned');
     const c=trainCost(S,i);
@@ -1931,14 +1960,7 @@ function updateTeam(){
   });
   setText($('#tr-count'),levels+' levels');
 }
-function updateStat(){
-  setText($('#st-morale'),Math.round(S.morale)+'%');
-  setText($('#st-rep'),Math.round(S.rep)+'%');
-  $('#st-morale-bar').style.width=S.morale.toFixed(1)+'%';
-  $('#st-rep-bar').style.width=S.rep.toFixed(1)+'%';
-  $('#st-morale-box').classList.toggle('warn',S.morale<35);
-  $('#st-rep-box').classList.toggle('warn',S.rep<30);
-}
+function updateStat(){}
 function setShopView(v){
   shopView=v;
   $('#shop-menu').hidden=v!=='menu';$('#shop-team').hidden=v!=='team';
@@ -1997,19 +2019,7 @@ function resolveEvent(opt,auto){
   if(!auto) sBuy();
   updateEvent(Date.now());
 }
-function updateEvent(now){
-  const c=$('#evt');
-  if(!evt&&now>=nextEvt&&stageIndex(S)>=1&&totalOwned(S)>=10) spawnEvent(now);
-  if(evt&&now>=evt.until) resolveEvent(evt.b||evt.a,true);
-  c.hidden=!evt;
-  if(!evt) return;
-  setText($('#evt-title'),evt.title);setText($('#evt-sub'),evt.sub);
-  const a=$('#evt-a'),b=$('#evt-b');
-  setText(a,evt.a.label+(evt.a.cost?' · ₹'+fmt(evt.a.cost):''));a.disabled=evt.a.cost>S.cash;
-  b.hidden=!evt.b;if(evt.b) setText(b,evt.b.label);
-  c.style.setProperty('--p',Math.max(0,(evt.until-now)/evt.span*100).toFixed(1)+'%');
-}
-
+function updateEvent(){}
 /* per-tick updates */
 function updateHud(now){
   setText(E.cps,'₹'+fmt(cps(S,now,true)));
@@ -2283,6 +2293,7 @@ function render(now){
 }
 function tick(){
   const now=Date.now();
+  if(!$('#block').hidden){S.last=now;return;}
   let dt=(now-S.last)/1000;
   S.last=now;if(!(dt>0)) dt=0;
   if(dt>10){handleAway(dt);dt=0;}
@@ -2307,47 +2318,13 @@ function tick(){
 /* what's new */
 function newsItems(){return CHANGELOG[0].items.slice();}
 const CHANGELOG=[
-  {v:'1.4',date:'10 Nov 2026',items:[
-    'Staff overhaul. Open Kitchen, then Team: your crew now draws wages, and their morale changes how much they make.',
-    'Pay policy: Low, Fair or Generous. It sets your wage bill and where morale settles. A Chai Break lifts morale for a fee.',
-    'Nine staff roles you can hire one by one: Master Chai Wala, Kitchen Helper, Cashier, Waiter, Delivery Rider, Cleaner, Accountant, Security Guard and Trainer. Each has its own job, unlock stage and wages.',
-    'Training levels for every stall type. Each level adds 30% output but 20% more wages, and needs more staff first.',
-    'Managers for the Counter, Production and Business crews. Pick Strict, Friendly or Frugal. Big crews without a manager work 15% slower.',
-    'Staff events: raise requests, flu, rivals poaching trained staff, workers quitting and staff parties. You choose how to respond, and ignored events go badly.',
-    'Harder game: income is about 10% lower, stalls cost 12% more and recipes 15% more.',
-    'Tougher customers: less patience, one in five is impatient, and a snack that is not on your menu pays only 60%.',
-    'Reputation: serving customers builds it, while walkouts and cancelled orders cost it. It changes how often customers come and what they pay.',
-    'Smoother interface: panels slide in, the cash counter glides, buttons press down, and sheets fade.'
-  ]},
-  {v:'1.3',date:'9 Nov 2026',items:[
-    'Expand tab with 30 upgrades in four trees: Production, Business, Special mechanics and Endgame. Each one needs a stage, and sometimes another upgrade first.',
-    'Factories make ingredients on their own. Your stalls use them up, and fresh stock boosts all income. Factories have three upgrades.',
-    'Branches at the Railway Station, Shopping Mall, Airport and overseas. Each open branch adds 12% income, and its location brings extra customers.',
-    'Tea Research: earn research points by serving customers, delivering online orders and running the Luxury Tea Estate. Six teas give permanent bonuses that survive franchises.',
-    'New customers: railway commuters and coolies, mall shoppers, airport travellers and VIPs. Loyalty Cards reward regulars.',
-    'Celebrity Campaign button, Night Shift bonus and Rush Hour Manager.',
-    'Economy rebalance: pricier late stalls and recipes, stall output boosts at 10, 25, 50 and 100 owned, franchise milestones and 16 long-term goals.',
-    'Money units now go past Shankh: Maha Shankh, Ank and Jaladhi.'
-  ]},
-  {v:'1.2',date:'9 Nov 2026',items:[
-    '20 customer types instead of 6, from Street Kids and Rickshaw Pullers to Doctors, Influencers and a Film Star.',
-    'Every customer pays differently. Poor customers pay less, rich ones pay a lot more, and the Policeman wants chai on the house.',
-    'Each card shows how much that customer pays compared with a Regular.',
-    'Meet every type to fill your customer count. Two new awards for it.',
-    'An update log button at the top of the screen.'
-  ]},
-  {v:'1.1',date:'9 Nov 2026',items:[
-    'Daily and weekly quests with cash rewards, in the new Quests tab.',
-    'Six customer types walk up to your stall: Regulars, College Students, Office Babus, Auto Drivers, Tourists and Seth Ji.',
-    'Snack menu with Bun Maska, Samosa, Pakoda, Masala Maggi and Kulhad Lassi. Customers who order a snack you sell pay triple.',
-    'Online orders: tap the kettle enough times before the clock runs out.',
-    'Chai Happy Hour: earnings double in the first 10 minutes of every hour.',
-    'Leaderboard in the Ranks tab. Join with your name or your chai place name.',
-    'Five new awards, an update log, and a button to get the latest version.'
-  ]},
-  {v:'1.0',date:'8 Nov 2026',items:[
-    'First release: tap the kettle, hire staff and stalls, learn recipes.',
-    'Rush Hour, daily bonus, offline earnings, awards and franchises.'
+  {v:'1.0',date:'Dec 2026',items:[
+    'A fresh start for Chai Empire.',
+    'Simpler game: no morale, wages, reputation or staff problems. Prices are a bit easier.',
+    'Redeem codes for welcome, cash, update and limited-time rewards.',
+    'Player levels, gems and a gem shop.',
+    'Global announcements and Double Cash events.',
+    'Report players from the Ranks tab.'
   ]}
 ];
 function renderLog(box){
@@ -2392,7 +2369,7 @@ function ownerUse(id){
   if(!p||!S.owner) return;
   if(!S.boost){
     S.boost=true;
-    if(LB_URL&&S.pid&&S.lbOn) fetch(LB_URL+'/scores/'+S.pid+'.json',{method:'DELETE'}).catch(function(){});
+    if(LB_URL&&S.pid&&S.lbOn) dbFetch('scores/'+S.pid,{method:'DELETE'}).catch(function(){});
     S.lbOn=false;lbRows=lbRows.filter(function(r){return r.pid!==S.pid;});
   }
   p.run();rebuildAll();save();updateOwner();sBuy();toast('Owner power: '+p.label());
@@ -2402,7 +2379,6 @@ function updateOwner(){
   card.hidden=!S.owner;
   if(!S.owner) return;
   setText($('#owner-note'),S.boost?'Powers used. This save is kept off the leaderboard for good.':'Using any power takes this save off the leaderboard. Exiting is only possible before you use one.');
-  $('#owner-exit').hidden=S.boost;
 }
 function buildOwner(){
   const g=$('#owner-grid');g.textContent='';
@@ -2492,9 +2468,9 @@ $('#lb-join-btn').addEventListener('click',function(){
   const name=cleanName($('#lb-name').value);
   if(!name){setText($('#lb-join-msg'),'Enter a name or your chai place name first.');return;}
   setText($('#lb-join-msg'),'');
-  S.name=name;E.nameInput.value=name;S.lbOn=true;if(!S.pid) S.pid=newPid();
+  S.name=name;E.nameInput.value=name;S.lbOn=true;if(!S.pid&&!NET.on) S.pid=newPid();
   save();renderRanks();
-  lbSubmit().then(lbLoad);
+  netSync().then(function(){renderRanks();return lbSubmit();}).then(lbLoad);
 });
 $('#lb-refresh').addEventListener('click',function(){lbSubmit().then(lbLoad);});
 $('#lb-leave').addEventListener('click',function(){
@@ -2504,23 +2480,11 @@ $('#lb-leave').addEventListener('click',function(){
     setText(b,'Tap again to leave');return;
   }
   clearTimeout(leaveT);leaveT=0;setText(b,'Leave leaderboard');
-  if(LB_URL&&S.pid) fetch(LB_URL+'/scores/'+S.pid+'.json',{method:'DELETE'}).catch(function(){});
+  if(LB_URL&&S.pid) dbFetch('scores/'+S.pid,{method:'DELETE'}).catch(function(){});
   S.lbOn=false;lbRows=lbRows.filter(function(r){return r.pid!==S.pid;});
   save();renderRanks();toast('You left the leaderboard');
 });
 
-let verTaps=0,verT=0;
-$('#ver').addEventListener('click',function(){
-  verTaps++;clearTimeout(verT);verT=setTimeout(function(){verTaps=0;},2500);
-  if(verTaps>=7){verTaps=0;ownerUnlock();}
-});
-$('#owner-exit').addEventListener('click',function(){if(S.boost) return;S.owner=false;save();updateOwner();toast('Owner mode off');});
-let setTaps=0,setT=0;
-$('#settings-h').addEventListener('click',function(){
-  setTaps++;clearTimeout(setT);setT=setTimeout(function(){setTaps=0;},2500);
-  if(setTaps>=7){setTaps=0;adminUnlock();}
-});
-$('#admin-exit').addEventListener('click',function(){S.admin=false;adminFor='';save();updateAdmin();toast('Admin mode off');});
 $('#gift-ok').addEventListener('click',claimGift);
 $('#gift-later').addEventListener('click',laterGift);
 $('#gf-send').addEventListener('click',sendGift);
@@ -2543,6 +2507,233 @@ document.addEventListener('visibilitychange',function(){
 });
 window.addEventListener('pagehide',function(){if(S) save();});
 
+/* ---------- v1.0 online: sign-in, roles, owner and admin tools, redeem codes, gems, level ---------- */
+const NET={on:!!(LB_URL&&FB_KEY),uid:'',role:'',muted:false,banned:false,doubleUntil:0,ann:null,busy:false,at:0,publicName:''};
+const AUTH_KEY='chai-empire-auth';
+function levelOf(s){return 1+Math.floor(Math.sqrt((s.taps+s.served*10+s.delivered*20+s.bonusXp)/50));}
+function setPlayerLevel(n){n=Math.max(1,Math.min(999,Math.floor(n)));S.bonusXp=Math.floor((n-1)*(n-1)*50-(S.taps+S.served*10+S.delivered*20));}
+function lvMult(s){return 1+0.005*(Math.min(levelOf(s),200)-1);}
+function doubleOn(now){return now<NET.doubleUntil;}
+
+async function authToken(){
+  let a=null;try{a=JSON.parse(localStorage.getItem(AUTH_KEY));}catch(e){}
+  if(a&&a.exp>Date.now()+60000){NET.uid=a.uid;return a.token;}
+  let r,j;
+  if(a){
+    r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.refresh)});
+    j=await r.json();if(!r.ok) throw new Error('Could not sign in');
+    a={token:j.id_token,refresh:j.refresh_token,uid:j.user_id,exp:Date.now()+j.expires_in*1000};
+  }else{
+    r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+    j=await r.json();if(!r.ok) throw new Error('Could not sign in');
+    a={token:j.idToken,refresh:j.refreshToken,uid:j.localId,exp:Date.now()+j.expiresIn*1000};
+  }
+  localStorage.setItem(AUTH_KEY,JSON.stringify(a));NET.uid=a.uid;return a.token;
+}
+/* All database calls go through here so they carry the player's sign-in. */
+async function dbFetch(path,opts,query){
+  const q=[];if(query) q.push(query);
+  if(NET.on) q.push('auth='+await authToken());
+  return fetch(LB_URL+'/'+path+'.json'+(q.length?'?'+q.join('&'):''),opts);
+}
+async function db(method,path,body,query){
+  if(!NET.on) throw new Error('Online features are not set up yet');
+  const r=await dbFetch(path,{method:method,body:body===undefined?undefined:JSON.stringify(body)},query);
+  if(!r.ok) throw new Error(r.status===401||r.status===403?'Not allowed':'Server error');
+  return r.json();
+}
+const newId=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);};
+
+function blockScreen(title,text,rejoin){
+  $('#block-title').textContent=title;$('#block-text').textContent=text;$('#block-btn').hidden=!rejoin;$('#block').hidden=false;
+}
+function applyCommand(c){
+  const n=Math.max(0,Number(c.amount)||0),msg=String(c.msg||'').slice(0,120);
+  if(c.kind==='give_cash'){S.cash+=n;toast('The owner gave you ₹'+fmt(n));}
+  else if(c.kind==='set_cash'){S.cash=n;dispCash=n;toast('Your balance was set to ₹'+fmt(n));}
+  else if(c.kind==='give_gems'){S.gems+=Math.floor(n);toast('You got '+Math.floor(n)+' gems');}
+  else if(c.kind==='set_level'){setPlayerLevel(n);toast('Your level was set to '+levelOf(S));}
+  else if(c.kind==='warn') askSheet('Warning',[el('p','note',msg||'Please follow the rules.')],'I understand');
+  else if(c.kind==='kick') blockScreen('You were kicked',msg||'Staff removed you from the game.',true);
+}
+async function netSync(){
+  if(!NET.on||NET.busy||!S) return;
+  NET.busy=true;NET.at=Date.now();
+  try{
+    await authToken();
+    if(S.pid!==NET.uid){S.pid=NET.uid;}
+    const uid=NET.uid;
+    const res=await Promise.all([db('GET','bans/'+uid),db('GET','roles/'+uid),db('GET','mutes/'+uid),db('GET','double'),db('GET','announce')]);
+    NET.banned=!!res[0];S.banned=NET.banned;
+    if(NET.banned){blockScreen('You are banned',String(res[0].reason||'Ask the owner if you think this is a mistake.'));save();return;}
+    if($('#block-title').textContent==='You are banned') $('#block').hidden=true;
+    const role=res[1]==='owner'||res[1]==='admin'?res[1]:'',changed=role!==NET.role;
+    NET.role=role;S.owner=role==='owner';S.admin=!!role;
+    NET.muted=Number(res[2])>Date.now();
+    NET.doubleUntil=Number(res[3])||0;
+    const a=res[4];
+    if(a&&a.id&&a.id!==S.seenAnn&&Date.now()-a.ts<3*86400000){NET.ann=a;setText($('#ann-text'),String(a.text).slice(0,200));$('#ann').hidden=false;}
+    if(!NET.muted||!S.publicName) S.publicName=S.name;
+    await db('PUT','players/'+uid,{name:S.publicName,cash:Math.min(S.cash,1e30),gems:S.gems,level:levelOf(S),score:Math.min(Math.floor(S.allEarned),1e18),ts:Date.now()});
+    const cmds=await db('GET','cmds/'+uid);
+    if(cmds) for(const id of Object.keys(cmds).sort()){
+      if(!S.applied[id]){applyCommand(cmds[id]);S.applied[id]=1;save();}
+      await db('DELETE','cmds/'+uid+'/'+id);
+    }
+    if(changed){updateOwner();updateAdmin();}
+    drawProfile();save();
+  }catch(e){}
+  finally{NET.busy=false;}
+}
+
+function askSheet(title,nodes,okText,onOk){
+  const box=$('#ask .sheet');box.textContent='';
+  box.append(el('h2',null,title));nodes.forEach(function(n){box.append(n);});
+  const ok=el('button','btn',okText);ok.type='button';ok.onclick=function(){$('#ask').hidden=true;if(onOk) onOk();};box.append(ok);
+  if(onOk){const no=el('button','btn ghost','Cancel');no.type='button';no.onclick=function(){$('#ask').hidden=true;};box.append(no);}
+  $('#ask').hidden=false;
+}
+function field(label,type,value){
+  const f=el('div','field'),l=el('label',null,label),i=document.createElement(Array.isArray(type)?'select':'input');
+  if(Array.isArray(type)) type.forEach(function(o){const x=el('option',null,o[1]);x.value=o[0];i.append(x);});
+  else{i.type=type;i.autocomplete='off';}
+  if(value!=null) i.value=value;
+  i.setAttribute('aria-label',label);f.append(l,i);f.input=i;return f;
+}
+function btn(text,fn,cls){const b=el('button','btn'+(cls?' '+cls:''),text);b.type='button';b.addEventListener('click',fn);return b;}
+function attempt(p,okText){return p.then(function(){toast(okText||'Done');return true;}).catch(function(e){toast(e.message);return false;});}
+
+/* redeem codes */
+async function redeem(raw){
+  const code=String(raw||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{3,20}$/.test(code)) return toast('Enter a valid code');
+  try{
+    await netSync();
+    const c=await db('GET','codes/'+code);
+    if(!c||!c.active) return toast('That code does not exist');
+    if(c.expires&&c.expires<Date.now()) return toast('That code has expired');
+    if(await db('GET','claims/'+code+'/'+NET.uid)) return toast('You already used this code');
+    if(c.type==='welcome'&&S.franchises>0) return toast('Welcome codes are for new players');
+    await db('PUT','claims/'+code+'/'+NET.uid,Date.now());
+    const cash=Math.max(0,Number(c.cash)||0),gems=Math.max(0,Math.floor(Number(c.gems)||0));
+    S.cash+=cash;S.gems+=gems;save();sAward();drawProfile();
+    toast('Code redeemed: '+(cash?'+₹'+fmt(cash)+' ':'')+(gems?'+'+gems+' gems':''));
+  }catch(e){toast(e.message);}
+}
+
+/* profile card, gem shop */
+function drawProfile(){
+  const box=$('#profile-stats');if(!box||!S) return;
+  setText(box,'Level '+levelOf(S)+' (+'+((lvMult(S)-1)*100).toFixed(1)+'% income) · '+S.gems+' gems');
+  setText($('#profile-code'),NET.uid?'Player ID: '+NET.uid:'Player ID appears after online setup');
+}
+function gemBuy(cost,run){
+  if(S.gems<cost) return toast('Not enough gems');
+  S.gems-=cost;run();sBuy();save();drawProfile();render(Date.now());
+}
+
+/* staff tools */
+const OWNER_ACTS=[['give_cash','Give cash'],['set_cash','Set balance'],['give_gems','Give gems'],['set_level','Set level']];
+const MOD_ACTS=[['warn','Warn'],['kick','Kick'],['mute','Mute (amount = hours)'],['unmute','Unmute'],['ban','Ban'],['unban','Unban']];
+function managePlayer(uid,name){
+  const owner=NET.role==='owner';
+  const acts=(owner?OWNER_ACTS:[]).concat(MOD_ACTS,owner?[['make_admin','Make admin'],['remove_admin','Remove admin']]:[]);
+  const a=field('Action',acts),n=field('Amount','number','0'),m=field('Reason or message','text');
+  askSheet('Manage '+name,[a,n,m],'Apply',function(){
+    const k=a.input.value,v=Math.max(0,Number(n.input.value)||0),text=m.input.value.slice(0,120);
+    if(uid===NET.uid&&!OWNER_ACTS.some(function(x){return x[0]===k;})) return toast('You cannot do that to yourself');
+    let p;
+    if(k==='ban') p=db('PUT','bans/'+uid,{reason:text||'Broke the rules',ts:Date.now()}).then(function(){return db('DELETE','scores/'+uid);});
+    else if(k==='unban') p=db('DELETE','bans/'+uid);
+    else if(k==='mute') p=db('PUT','mutes/'+uid,Date.now()+Math.max(1,Math.min(720,v))*3600000);
+    else if(k==='unmute') p=db('DELETE','mutes/'+uid);
+    else if(k==='make_admin') p=db('PUT','roles/'+uid,'admin');
+    else if(k==='remove_admin') p=db('DELETE','roles/'+uid);
+    else p=db('PUT','cmds/'+uid+'/'+newId(),{kind:k,amount:v,msg:text});
+    attempt(p);
+  });
+}
+function listRow(title,sub,buttons){
+  const li=el('li','row two'),mid=el('div'),side=el('div','stack');
+  mid.append(el('span','row-title',title),el('span','row-sub',sub));
+  buttons.forEach(function(b){side.append(b);});li.append(mid,side);return li;
+}
+async function findPlayers(q,out){
+  try{
+    const all=await db('GET','players',undefined,'orderBy=%22ts%22&limitToLast=300')||{};
+    const bans=await db('GET','bans')||{};
+    q=q.trim().toLowerCase();out.textContent='';
+    const ids=Object.keys(all).filter(function(k){return !q||k.toLowerCase()===q||String(all[k].name).toLowerCase().indexOf(q)>=0;})
+      .sort(function(x,y){return all[y].ts-all[x].ts;}).slice(0,20);
+    ids.forEach(function(k){
+      const p=all[k];
+      out.append(listRow(String(p.name)+(bans[k]?' (banned)':''),'Level '+p.level+' · ₹'+fmt(p.cash)+' · '+p.gems+' gems · seen '+new Date(p.ts).toLocaleDateString('en-IN'),
+        [btn('Manage',function(){managePlayer(k,String(p.name));},'small')]));
+    });
+    if(!ids.length) out.append(el('li','empty','No player found.'));
+  }catch(e){toast(e.message);}
+}
+async function loadReports(out){
+  try{
+    const all=await db('GET','reports')||{};out.textContent='';
+    Object.keys(all).sort().reverse().slice(0,30).forEach(function(k){
+      const r=all[k];
+      out.append(listRow(String(r.name),String(r.reason),[
+        btn('Manage',function(){managePlayer(String(r.target),String(r.name));},'small'),
+        btn('Close',function(){db('DELETE','reports/'+k).then(function(){loadReports(out);}).catch(function(e){toast(e.message);});},'ghost small')]));
+    });
+    if(!Object.keys(all).length) out.append(el('li','empty','No open reports.'));
+  }catch(e){toast(e.message);}
+}
+function reportPlayer(r){
+  const f=field('What is wrong?','text');f.input.maxLength=200;
+  askSheet('Report '+r.name,[f],'Send report',function(){
+    const reason=f.input.value.trim();
+    if(reason.length<3) return toast('Write a short reason');
+    /* one open report per player pair */
+    attempt(db('PUT','reports/'+NET.uid+'_'+r.pid,{target:r.pid,name:r.name,reason:reason.slice(0,200),by:NET.uid,ts:Date.now()}),'Report sent');
+  });
+}
+let staffBuilt='';
+function buildStaff(){
+  const box=$('#staff-tools');if(!box||staffBuilt===NET.role) return;
+  staffBuilt=NET.role;box.textContent='';
+  if(!NET.role) return;
+  const q=field('Find a player (name or ID, empty = recent)','text'),res=el('ul','list'),reps=el('ul','list');
+  box.append(el('h3','sub-h','Player profiles'),q,btn('Search',function(){findPlayers(q.input.value,res);}),res,
+    el('h3','sub-h','Reports'),btn('Load reports',function(){loadReports(reps);},'ghost'),reps);
+  if(NET.role!=='owner') return;
+  const msg=field('Global announcement','text');msg.input.maxLength=200;
+  const mins=field('Double cash for how many minutes (0 stops it)','number','30');
+  const code=field('Redeem code','text'),type=field('Code type',[['welcome','Welcome reward'],['cash','Cash reward'],['update','Update reward'],['limited','Limited time']]),
+    cash=field('Cash reward','number','5000'),gems=field('Gem reward','number','0'),hours=field('Expires after hours (0 = never)','number','0');
+  const saveCode=function(active){
+    const c=code.input.value.trim().toUpperCase(),h=Math.max(0,Number(hours.input.value)||0);
+    if(!/^[A-Z0-9]{3,20}$/.test(c)) return toast('Code must be 3 to 20 letters or numbers');
+    if(active&&type.input.value==='limited'&&!h) return toast('Limited codes need an expiry');
+    attempt(db('PUT','codes/'+c,{type:type.input.value,cash:Math.max(0,Number(cash.input.value)||0),gems:Math.max(0,Math.floor(Number(gems.input.value)||0)),expires:h?Date.now()+h*3600000:0,active:active}));
+  };
+  box.append(msg,btn('Send to everyone',function(){
+      const t=msg.input.value.trim();if(!t) return toast('Write a message');
+      attempt(db('PUT','announce',{id:newId(),text:t,ts:Date.now()}),'Announcement sent').then(netSync);
+    }),
+    mins,btn('Apply double cash',function(){attempt(db('PUT','double',Date.now()+Math.max(0,Math.min(10080,Number(mins.input.value)||0))*60000)).then(netSync);}),
+    el('h3','sub-h','Redeem codes'),code,type,cash,gems,hours,btn('Create or update',function(){saveCode(true);}),btn('Turn this code off',function(){saveCode(false);},'danger'));
+}
+
+function initOnline(){
+  $('#redeem-btn').addEventListener('click',function(){redeem($('#redeem-input').value);});
+  $('#ann-ok').addEventListener('click',function(){if(NET.ann) S.seenAnn=NET.ann.id;$('#ann').hidden=true;save();});
+  $('#block-btn').addEventListener('click',function(){location.reload();});
+  $('#gem-cash').addEventListener('click',function(){gemBuy(20,function(){const v=Math.max(2000,cps(S,Date.now(),false)*900);earn(v);toast('+₹'+fmt(v));});});
+  $('#gem-rush').addEventListener('click',function(){gemBuy(8,function(){S.rushReady=0;toast('Rush Hour is ready');});});
+  $('#gem-rp').addEventListener('click',function(){gemBuy(30,function(){S.rp+=10;toast('+10 research points');});});
+  S.owner=false;S.admin=false;updateOwner();updateAdmin();drawProfile();
+  if(S.banned) blockScreen('You are banned','Connect to the internet to check again.');
+  netSync();
+  setInterval(function(){if(!document.hidden) netSync();drawProfile();},20000);
+}
+
 /* boot */
 function init(data){
   S=(data&&data.v===1)?sanitize(data):(loadSave()||fresh());
@@ -2551,6 +2742,7 @@ function init(data){
     if(S.taps>0) showNews();else S.seenVer=VERSION;
   }
   dispCash=S.cash;requestAnimationFrame(animCash);
+  initOnline();
   setInterval(tick,100);
 }
 try{
